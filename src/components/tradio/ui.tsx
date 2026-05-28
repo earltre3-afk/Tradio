@@ -164,7 +164,7 @@ export const SectionHeader: React.FC<{ title: string; onSeeAll?: () => void }> =
   title,
   onSeeAll,
 }) => (
-  <div className="mb-3 flex items-center justify-between px-5">
+  <div className="mb-4 flex items-center justify-between px-6 lg:mb-5 lg:px-10">
     <h3 className="text-lg font-semibold tracking-tight text-white">{title}</h3>
     {onSeeAll && (
       <button onClick={onSeeAll} className="flex items-center gap-1 text-sm text-purple-300 hover:text-purple-200">

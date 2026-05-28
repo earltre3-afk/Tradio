@@ -37,9 +37,9 @@ export const InstantReleaseScreen: React.FC = () => {
   const [scope, setScope] = useState<ReleaseScope>('first');
 
   return (
-    <div className="space-y-6 pb-4">
+    <div className="space-y-8 pb-4 lg:space-y-10">
       <TopBar />
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <div className="flex items-center gap-2">
           <h1 className="text-3xl font-bold tracking-tight text-white">Instant Release</h1>
           <Waveform className="h-5 w-8" bars={6} />
@@ -47,7 +47,7 @@ export const InstantReleaseScreen: React.FC = () => {
         <p className="mt-1 text-sm text-white/60">Publish your music directly to Tradio in minutes.</p>
       </div>
 
-      <div className="space-y-3 px-5">
+      <div className="space-y-3 px-6 lg:px-10">
         <GlassCard className="space-y-5 p-4">
           <Step
             n="1"

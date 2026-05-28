@@ -19,9 +19,9 @@ export const ScheduleScreen: React.FC = () => {
   const { play, playQueue } = usePlayer();
 
   return (
-    <div className="space-y-6 pb-4">
+    <div className="space-y-8 pb-4 lg:space-y-10">
       <TopBar />
-      <div className="flex items-start justify-between px-5">
+      <div className="flex items-start justify-between px-6 lg:px-10">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-3xl font-bold tracking-tight text-white">Today on Tradio</h1>
@@ -33,7 +33,7 @@ export const ScheduleScreen: React.FC = () => {
       </div>
 
       {/* Live now hero */}
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <GlassCard glow className="overflow-hidden">
           <div className="relative">
             <img src={IMG.aiSphere} className="absolute right-0 top-0 h-full w-2/5 object-cover" alt="" />
@@ -66,7 +66,7 @@ export const ScheduleScreen: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <GlassCard className="grid grid-cols-3 gap-1 p-1">
           {['Live', 'Upcoming', 'Replays'].map((t) => (
             <button

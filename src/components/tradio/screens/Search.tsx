@@ -36,10 +36,10 @@ export const SearchScreen: React.FC = () => {
   }, [query]);
 
   return (
-    <div className="space-y-6 pb-4">
+    <div className="space-y-8 pb-4 lg:space-y-10">
       <TopBar />
 
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur-xl">
           <SearchIcon className="h-5 w-5 text-white/50" />
           <input
@@ -53,7 +53,7 @@ export const SearchScreen: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex gap-2 overflow-x-auto px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map((t) => (
           <Chip
             key={t}
@@ -66,7 +66,7 @@ export const SearchScreen: React.FC = () => {
       </div>
 
       {/* Top AI result */}
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <GlassCard glow className="overflow-hidden">
           <div className="relative">
             <img src={IMG.aiSphere} className="absolute right-0 top-0 h-full w-1/2 object-cover" alt="" />
@@ -99,7 +99,7 @@ export const SearchScreen: React.FC = () => {
       {/* Songs */}
       <div>
         <SectionHeader title="Songs" onSeeAll={() => {}} />
-        <div className="space-y-2 px-5">
+        <div className="space-y-2 px-6 lg:px-10">
           {filteredSongs.length === 0 && (
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 text-center text-sm text-white/55">
               No songs match &quot;{query}&quot;
@@ -129,7 +129,7 @@ export const SearchScreen: React.FC = () => {
       {/* Artists */}
       <div>
         <SectionHeader title="Artists" onSeeAll={() => {}} />
-        <div className="flex gap-3 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-3 overflow-x-auto px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {ARTISTS.map((a) => (
             <div key={a.name} className="flex shrink-0 flex-col items-center">
               <div className="relative">
@@ -147,7 +147,7 @@ export const SearchScreen: React.FC = () => {
       {/* Playlists & stations */}
       <div>
         <SectionHeader title="Playlists & Stations" onSeeAll={() => {}} />
-        <div className="flex gap-3 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-3 overflow-x-auto px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {PLAYLISTS.map((p) => (
             <div key={p.title} className="w-[140px] shrink-0">
               <div className="relative aspect-square overflow-hidden rounded-xl border border-white/10">
@@ -164,7 +164,7 @@ export const SearchScreen: React.FC = () => {
       </div>
 
       {/* Refine */}
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <GlassCard className="p-4">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/15">

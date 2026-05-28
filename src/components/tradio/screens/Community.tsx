@@ -33,11 +33,11 @@ const PINS = [
 export const CommunityScreen: React.FC = () => {
   const [tab, setTab] = useState('Chat');
   return (
-    <div className="space-y-5 pb-4">
+    <div className="space-y-8 pb-4 lg:space-y-10">
       <TopBar />
 
       {/* Header */}
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <div className="flex gap-3">
           <img src={IMG.treyTrizzy} className="h-32 w-32 rounded-xl object-cover" alt="" />
           <div className="min-w-0 flex-1">
@@ -58,7 +58,7 @@ export const CommunityScreen: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-white/5 px-5">
+      <div className="border-b border-white/5 px-6 lg:px-10">
         <div className="flex gap-6">
           {['Chat', 'Polls', 'Top Fans', 'About'].map((t) => (
             <button
@@ -74,7 +74,7 @@ export const CommunityScreen: React.FC = () => {
       </div>
 
       {/* Pinned */}
-      <div className="flex gap-3 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex gap-3 overflow-x-auto px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {PINS.map((p) => (
           <GlassCard key={p.title} className="w-[270px] shrink-0 p-3">
             <div className="flex items-start justify-between">
@@ -97,7 +97,7 @@ export const CommunityScreen: React.FC = () => {
       </div>
 
       {/* Chat + side panels */}
-      <div className="grid grid-cols-1 gap-3 px-5 md:grid-cols-[1fr_220px]">
+      <div className="grid grid-cols-1 gap-3 px-6 lg:px-10 md:grid-cols-[1fr_220px]">
         <div className="space-y-3">
           {MESSAGES.map((m, i) => (
             <div key={i} className="flex items-start gap-2.5">
@@ -169,7 +169,7 @@ export const CommunityScreen: React.FC = () => {
       </div>
 
       {/* Mini player */}
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <GlassCard className="flex items-center gap-3 p-2.5">
           <img src={IMG.treyTrizzy} className="h-12 w-12 rounded-lg object-cover" alt="" />
           <div className="min-w-0 flex-1">
@@ -188,7 +188,7 @@ export const CommunityScreen: React.FC = () => {
       </div>
 
       {/* Message input */}
-      <div className="flex items-center gap-2 px-5">
+      <div className="flex items-center gap-2 px-6 lg:px-10">
         <button className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70">
           <Plus className="h-5 w-5" />
         </button>

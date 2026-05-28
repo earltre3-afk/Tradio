@@ -65,9 +65,9 @@ export const BuildStationScreen: React.FC = () => {
 
 
   return (
-    <div className="space-y-6 pb-4">
+    <div className="space-y-8 pb-4 lg:space-y-10">
       <TopBar />
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <div className="flex items-center gap-2">
           <h1 className="text-3xl font-bold tracking-tight text-white">Build Your Station</h1>
           <Waveform className="h-5 w-8" bars={6} />
@@ -79,8 +79,8 @@ export const BuildStationScreen: React.FC = () => {
 
       {/* Vibe */}
       <div>
-        <div className="px-5 pb-3 text-base font-semibold text-white">1. Choose Your Vibe</div>
-        <div className="flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="px-6 pb-3 lg:px-10 text-base font-semibold text-white">1. Choose Your Vibe</div>
+        <div className="flex gap-2 overflow-x-auto px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {VIBES.map((v) => (
             <Chip key={v.label} label={v.label} icon={v.icon} selected={vibe === v.label} onClick={() => setVibe(v.label)} />
           ))}
@@ -88,7 +88,7 @@ export const BuildStationScreen: React.FC = () => {
       </div>
 
       {/* Sound dials */}
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <div className="mb-3 flex items-center justify-between">
           <div className="text-base font-semibold text-white">2. Shape Your Sound</div>
           <button className="flex items-center gap-1 text-sm text-white/60 hover:text-white">
@@ -104,7 +104,7 @@ export const BuildStationScreen: React.FC = () => {
       </div>
 
       {/* Flavor */}
-      <div className="px-5">
+      <div className="px-6 lg:px-10">
         <div className="mb-3 text-base font-semibold text-white">3. Add Your Flavor</div>
         <GlassCard className="mb-3 p-3.5">
           <div className="flex items-center justify-between">
