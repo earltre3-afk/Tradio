@@ -41,9 +41,9 @@ export const NowPlayingScreen: React.FC<{ onClose: () => void }> = ({ onClose })
   };
 
   return (
-    <div className="space-y-6 pb-4 lg:space-y-8">
+    <div className="space-y-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between px-6 pt-6 lg:px-10">
+      <div className="flex items-center justify-between px-4 pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-6 lg:px-10">
         <button onClick={onClose} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white">
           <ChevronDown className="h-5 w-5" />
         </button>
@@ -56,7 +56,7 @@ export const NowPlayingScreen: React.FC<{ onClose: () => void }> = ({ onClose })
         </div>
       </div>
 
-      <div className="px-6 lg:px-10">
+      <div className="px-4 sm:px-6 lg:px-10">
         <GlassCard className="overflow-hidden">
           <div className="relative aspect-[4/5] w-full">
             <img src={display.art} alt="" className="h-full w-full object-cover" />
@@ -149,7 +149,7 @@ export const NowPlayingScreen: React.FC<{ onClose: () => void }> = ({ onClose })
         </GlassCard>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 px-6 lg:px-10">
+      <div className="grid grid-cols-1 gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:px-10">
         {/* Up Next */}
         <GlassCard className="p-3">
           <div className="mb-2 flex items-center justify-between">

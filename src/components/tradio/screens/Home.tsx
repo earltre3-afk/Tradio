@@ -24,16 +24,16 @@ export const HomeScreen: React.FC<Props> = ({ onOpenPlayer, onOpenArtist, onOpen
       <TopBar />
 
       {/* Greeting */}
-      <div className="px-6 lg:px-10">
+      <div className="px-4 sm:px-6 lg:px-10">
         <div className="flex items-center gap-2">
-          <h1 className="text-3xl font-bold tracking-tight text-white">Good evening, Jordan</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Good evening, Jordan</h1>
           <Waveform className="h-5 w-8" bars={6} />
         </div>
         <p className="mt-1 text-sm text-white/60">Music that understands you.</p>
       </div>
 
       {/* Search */}
-      <div className="px-6 lg:px-10">
+      <div className="px-4 sm:px-6 lg:px-10">
         <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur-xl">
           <SearchIcon className="h-5 w-5 text-white/50" />
           <input
@@ -47,7 +47,7 @@ export const HomeScreen: React.FC<Props> = ({ onOpenPlayer, onOpenArtist, onOpen
       </div>
 
       {/* AI Radio Hero */}
-      <div className="px-6 lg:px-10">
+      <div className="px-4 sm:px-6 lg:px-10">
         <GlassCard glow className="overflow-hidden">
           <div className="relative">
             <img src={IMG.aiSphere} alt="" className="absolute right-0 top-0 h-full w-1/2 object-cover opacity-90" />
@@ -89,7 +89,7 @@ export const HomeScreen: React.FC<Props> = ({ onOpenPlayer, onOpenArtist, onOpen
       {/* Featured stations */}
       <div>
         <SectionHeader title="Featured Stations" onSeeAll={() => {}} />
-        <div className="flex gap-3 overflow-x-auto px-6 pb-1 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-3 overflow-x-auto px-4 pb-1 sm:px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {FEATURED_STATIONS.map((s) => {
             const playingThis = currentTrack?.id === s.track.id && isPlaying;
             return (
@@ -115,7 +115,7 @@ export const HomeScreen: React.FC<Props> = ({ onOpenPlayer, onOpenArtist, onOpen
       {/* Artist-Owned Stations */}
       <div>
         <SectionHeader title="Artist-Owned Stations" onSeeAll={() => {}} />
-        <div className="flex gap-3 overflow-x-auto px-6 pb-1 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-3 overflow-x-auto px-4 pb-1 sm:px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {ARTIST_STATIONS.map((a) => (
             <GlassCard key={a.id} className="flex w-[210px] shrink-0 items-center gap-3 p-2.5 pr-3">
               <img src={a.img} alt={a.name} className="h-12 w-12 rounded-full border border-purple-400/40 object-cover" />
@@ -134,7 +134,7 @@ export const HomeScreen: React.FC<Props> = ({ onOpenPlayer, onOpenArtist, onOpen
       {/* Instant Releases */}
       <div>
         <SectionHeader title="Instant Releases" onSeeAll={() => {}} />
-        <div className="flex gap-3 overflow-x-auto px-6 pb-1 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-3 overflow-x-auto px-4 pb-1 sm:px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {INSTANT_RELEASES.map((r) => (
             <GlassCard key={r.id} className="flex w-[270px] shrink-0 items-center gap-3 p-2.5">
               <img src={r.img} alt={r.title} className="h-14 w-14 rounded-lg object-cover" />
@@ -158,21 +158,21 @@ export const HomeScreen: React.FC<Props> = ({ onOpenPlayer, onOpenArtist, onOpen
       </div>
 
       {/* Trending Now */}
-      <div>
+      <div className="animate-fade-in">
         <SectionHeader title="Trending Now" onSeeAll={() => {}} />
-        <div className="flex gap-3 overflow-x-auto px-6 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-4 overflow-x-auto px-4 pb-2 sm:px-6 lg:px-8 xl:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TRENDING.map((t) => (
-            <GlassCard key={t.rank} className="flex w-[240px] shrink-0 items-center gap-3 p-3">
-              <span className="text-2xl font-bold text-purple-300/70">{t.rank}</span>
-              <img src={t.img} alt={t.title} className="h-11 w-11 rounded-lg object-cover" />
+            <GlassCard key={t.rank} className="flex w-[270px] shrink-0 items-center gap-4 p-4 hover:shadow-premium-lg transition-all duration-300 group">
+              <span className="text-3xl font-black text-purple-300/80 group-hover:text-purple-300 transition-colors">{t.rank}</span>
+              <img src={t.img} alt={t.title} className="h-13 w-13 rounded-2xl object-cover shadow-[0_0_15px_-5px_rgba(176,38,255,0.2)] group-hover:shadow-[0_0_25px_-2px_rgba(176,38,255,0.4)] transition-all duration-300" />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-sm font-semibold text-white">{t.title}</div>
                 <div className="truncate text-[11px] text-white/55">{t.artist}</div>
-                <div className="mt-0.5 flex items-center gap-1 text-[10px] text-emerald-400">
-                  <TrendingUp className="h-3 w-3" /> {t.delta}
+                <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-emerald-400">
+                  <TrendingUp className="h-3.5 w-3.5" /> {t.delta}
                 </div>
               </div>
-              <PlayCircle size={30} onClick={() => playStation(t.track)} />
+              <PlayCircle size={40} onClick={() => playStation(t.track)} gradient />
             </GlassCard>
           ))}
         </div>

@@ -25,12 +25,15 @@ export const GlassCard: React.FC<React.HTMLAttributes<HTMLDivElement> & { glow?:
   ...rest
 }) => (
   <div
-    className={`relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl ${
-      glow ? 'shadow-[0_0_40px_-10px_rgba(176,38,255,0.4)]' : ''
+    className={`relative rounded-3xl border border-white/8 bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-white/[0.01] backdrop-blur-2xl shadow-premium transition-smooth hover:shadow-premium-lg hover:border-white/12 ${
+      glow ? 'shadow-[0_0_50px_-10px_rgba(176,38,255,0.5)] hover:shadow-[0_0_70px_-5px_rgba(176,38,255,0.6)]' : ''
     } ${className}`}
     {...rest}
   >
-    {children}
+    <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/0 via-transparent to-cyan-500/0 opacity-0 group-hover:opacity-20 transition-opacity" />
+    </div>
+    <div className="relative">{children}</div>
   </div>
 );
 
@@ -41,10 +44,11 @@ export const PrimaryButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElemen
   ...rest
 }) => (
   <button
-    className={`relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 via-purple-500 to-cyan-400 px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_-6px_rgba(176,38,255,0.6)] transition active:scale-[0.98] hover:brightness-110 ${className}`}
+    className={`relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 via-purple-500 to-cyan-400 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_20px_50px_-10px_rgba(176,38,255,0.7)] transition-all duration-300 active:scale-95 hover:shadow-[0_30px_70px_-10px_rgba(176,38,255,0.8)] hover:brightness-125 group overflow-hidden ${className}`}
     {...rest}
   >
-    {children}
+    <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" style={{background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent)'}} />
+    <span className="relative flex items-center justify-center gap-2">{children}</span>
   </button>
 );
 
@@ -54,7 +58,7 @@ export const SecondaryButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElem
   ...rest
 }) => (
   <button
-    className={`inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/90 backdrop-blur-md transition hover:bg-white/10 active:scale-[0.98] ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-full border border-white/12 bg-gradient-to-br from-white/8 to-white/3 px-5 py-3 text-sm font-medium text-white backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-gradient-to-br hover:from-white/12 hover:to-white/6 hover:shadow-[0_10px_30px_-10px_rgba(255,255,255,0.1)] active:scale-95 ${className}`}
     {...rest}
   >
     {children}
@@ -65,11 +69,11 @@ export const IconButton: React.FC<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean }
 > = ({ className = '', active, children, ...rest }) => (
   <button
-    className={`inline-flex h-11 w-11 items-center justify-center rounded-full border ${
+    className={`inline-flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-300 backdrop-blur-lg ${
       active
-        ? 'border-purple-400/60 bg-purple-500/20 text-purple-200'
-        : 'border-white/10 bg-white/5 text-white/80'
-    } backdrop-blur-md transition hover:bg-white/10 active:scale-95 ${className}`}
+        ? 'border-purple-400/50 bg-gradient-to-br from-purple-500/25 to-purple-500/10 text-purple-200 shadow-[0_0_20px_-5px_rgba(176,38,255,0.4)]'
+        : 'border-white/12 bg-gradient-to-br from-white/10 to-white/3 text-white/80 hover:border-white/20 hover:bg-gradient-to-br hover:from-white/15 hover:to-white/5'
+    } active:scale-95 ${className}`}
     {...rest}
   >
     {children}
@@ -80,9 +84,9 @@ export const IconButton: React.FC<
 export const AIPill: React.FC<{ label?: string; onClick?: () => void }> = ({ label = 'AI', onClick }) => (
   <button
     onClick={onClick}
-    className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-purple-500/10 px-3 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:bg-purple-500/20"
+    className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-gradient-to-r from-purple-500/15 to-purple-500/5 px-4 py-2.5 text-sm font-medium text-purple-200 backdrop-blur-xl transition-all duration-300 hover:border-purple-400/50 hover:bg-gradient-to-r hover:from-purple-500/25 hover:to-purple-500/10 hover:shadow-[0_0_20px_-5px_rgba(176,38,255,0.3)]"
   >
-    <Sparkles className="h-3.5 w-3.5 text-purple-300" />
+    <Sparkles className="h-4 w-4 text-purple-300 animate-pulse" />
     {label}
   </button>
 );
@@ -96,10 +100,10 @@ export const Chip: React.FC<{
 }> = ({ label, selected, onClick, icon }) => (
   <button
     onClick={onClick}
-    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition ${
+    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2.5 text-sm font-medium transition-all duration-300 ${
       selected
-        ? 'border-purple-400/60 bg-purple-500/20 text-white shadow-[0_0_20px_-5px_rgba(176,38,255,0.6)]'
-        : 'border-white/10 bg-white/[0.04] text-white/70 hover:bg-white/10'
+        ? 'border-purple-400/50 bg-gradient-to-r from-purple-500/25 to-purple-500/10 text-white shadow-[0_0_30px_-8px_rgba(176,38,255,0.5)]'
+        : 'border-white/10 bg-gradient-to-br from-white/8 to-white/2 text-white/75 hover:border-white/15 hover:bg-gradient-to-br hover:from-white/12 hover:to-white/5'
     }`}
   >
     {icon}
@@ -113,11 +117,11 @@ export const TopBar: React.FC<{ showBack?: boolean; onBack?: () => void; centerL
   onBack,
   centerLogo,
 }) => (
-  <div className="flex items-center justify-between px-5 pt-6 pb-4">
+  <div className="flex items-center justify-between px-4 pt-[max(2rem,env(safe-area-inset-top))] pb-6 animate-fade-in sm:px-6 lg:px-10">
     {showBack ? (
       <button
         onClick={onBack}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur-md"
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-white/12 bg-gradient-to-br from-white/10 to-white/3 text-white backdrop-blur-lg hover:border-white/20 transition-all duration-300"
         aria-label="Back"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
@@ -128,12 +132,12 @@ export const TopBar: React.FC<{ showBack?: boolean; onBack?: () => void; centerL
       <TradioLogo />
     )}
     {centerLogo && <TradioLogo size="sm" />}
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-3">
       <AIPill />
       <img
         src={IMG.jordan}
         alt="profile"
-        className="h-10 w-10 rounded-full border border-white/20 object-cover ring-2 ring-purple-500/30"
+        className="h-11 w-11 rounded-full border border-white/30 object-cover ring-2 ring-purple-500/40 shadow-[0_0_20px_-5px_rgba(176,38,255,0.3)]"
       />
     </div>
   </div>
@@ -164,7 +168,7 @@ export const SectionHeader: React.FC<{ title: string; onSeeAll?: () => void }> =
   title,
   onSeeAll,
 }) => (
-  <div className="mb-4 flex items-center justify-between px-6 lg:mb-5 lg:px-10">
+  <div className="mb-4 flex items-center justify-between px-4 sm:px-6 lg:px-10">
     <h3 className="text-lg font-semibold tracking-tight text-white">{title}</h3>
     {onSeeAll && (
       <button onClick={onSeeAll} className="flex items-center gap-1 text-sm text-purple-300 hover:text-purple-200">
@@ -184,18 +188,18 @@ export const VerifiedBadge: React.FC<{ className?: string }> = ({ className = ''
 
 // ─── PLAY BUTTON CIRCLE ─────────────────────────────────
 export const PlayCircle: React.FC<{ size?: number; onClick?: () => void; gradient?: boolean }> = ({
-  size = 44,
+  size = 48,
   onClick,
   gradient,
 }) => (
   <button
     onClick={onClick}
     style={{ width: size, height: size }}
-    className={`flex items-center justify-center rounded-full ${
+    className={`flex items-center justify-center rounded-full transition-all duration-300 ${
       gradient
-        ? 'bg-gradient-to-br from-fuchsia-500 to-purple-600 shadow-[0_0_30px_-5px_rgba(176,38,255,0.7)]'
-        : 'border border-white/15 bg-white/5 backdrop-blur-md'
-    } text-white transition hover:scale-105 active:scale-95`}
+        ? 'bg-gradient-to-br from-fuchsia-500 via-purple-500 to-cyan-400 shadow-[0_0_40px_-5px_rgba(176,38,255,0.8)] hover:shadow-[0_0_60px_0px_rgba(176,38,255,0.9)]'
+        : 'border border-white/15 bg-gradient-to-br from-white/10 to-white/3 backdrop-blur-lg hover:border-white/25 hover:bg-gradient-to-br hover:from-white/15 hover:to-white/5'
+    } text-white hover:scale-110 active:scale-95 group`}
   >
     <Play className="h-1/2 w-1/2 fill-white" />
   </button>

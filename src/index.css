@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
@@ -135,4 +134,121 @@
 .markdown-preview ul,
 .markdown-preview ol {
   @apply my-4 ml-6;
+}
+
+/* Luxury textures and effects */
+.luxury-grain {
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' result='noise' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+
+.luxury-shine {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.glass-premium {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-premium-deep {
+  backdrop-filter: blur(24px);
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Premium shadows */
+.shadow-premium {
+  box-shadow:
+    0 20px 60px -20px rgba(176, 38, 255, 0.25),
+    0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.shadow-premium-lg {
+  box-shadow:
+    0 40px 80px -20px rgba(176, 38, 255, 0.3),
+    0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+/* Border glow effect */
+.border-glow {
+  position: relative;
+  border: 1px solid rgba(176, 38, 255, 0.2);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.border-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.3), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Floating animation */
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow */
+.pulse-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Smooth scrolling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(176, 38, 255, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(176, 38, 255, 0.5);
+}
+
+/* Smooth transitions on all interactive elements */
+button, a, [role="button"] {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 250ms;
+}
+
+/* Screens own their horizontal padding (px-4 → sm:px-6 → lg:px-10) so the
+   scroll container stays edge-to-edge for the horizontal card rails. Do not
+   add container padding here — it double-pads and crushes narrow foldables. */
+
+/* Luxury text effects */
+.text-luxury {
+  background: linear-gradient(135deg, #fccf31 0%, #f321c3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

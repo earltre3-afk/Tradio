@@ -37,13 +37,13 @@ export const LibraryScreen: React.FC = () => {
   return (
     <div className="space-y-8 pb-4 lg:space-y-10">
       <TopBar />
-      <div className="px-6 lg:px-10">
+      <div className="px-4 sm:px-6 lg:px-10">
         <h1 className="text-3xl font-bold tracking-tight text-white">Library</h1>
         <p className="mt-1 text-sm text-white/60">Your music. Your vibe. Always yours.</p>
       </div>
 
       {/* Tiles */}
-      <div className="grid grid-cols-2 gap-3 px-6 lg:px-10">
+      <div className="grid grid-cols-2 gap-3 px-4 sm:px-6 lg:px-10">
         {TILES.map((t) => {
           const isLiked = t.title === 'Liked Songs';
           const sub = isLiked ? `${312 + liked.size} songs` : t.sub;
@@ -63,7 +63,7 @@ export const LibraryScreen: React.FC = () => {
       </div>
 
       {/* Pinned collection */}
-      <div className="px-6 lg:px-10">
+      <div className="px-4 sm:px-6 lg:px-10">
         <GlassCard glow className="overflow-hidden p-3">
           <div className="flex gap-3">
             <img src={IMG.aiSphere} alt="" className="h-32 w-32 rounded-xl object-cover" />
@@ -94,7 +94,7 @@ export const LibraryScreen: React.FC = () => {
       {/* Collections */}
       <div>
         <SectionHeader title="Your Collections" onSeeAll={() => {}} />
-        <div className="space-y-2 px-6 lg:px-10">
+        <div className="space-y-2 px-4 sm:px-6 lg:px-10">
           {COLLECTIONS.map((c) => (
             <GlassCard key={c.title} className="flex items-center gap-3 p-2.5">
               <img src={c.img} className="h-12 w-12 rounded-lg object-cover" alt="" />

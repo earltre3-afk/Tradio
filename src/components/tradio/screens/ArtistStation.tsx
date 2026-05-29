@@ -39,7 +39,7 @@ export const ArtistStationScreen: React.FC<{ onBack: () => void }> = ({ onBack }
         <img src={IMG.treyTrizzy} alt="" className="absolute right-0 top-0 h-[280px] w-full object-cover opacity-90" />
         <div className="absolute inset-x-0 top-0 h-[280px] bg-gradient-to-r from-[#0A0A0F] via-[#0A0A0F]/60 to-transparent" />
         <div className="absolute inset-x-0 top-0 h-[280px] bg-gradient-to-b from-transparent via-transparent to-[#0A0A0F]" />
-        <div className="relative px-6 pt-2 lg:px-10">
+        <div className="relative px-4 pt-2 sm:px-6 lg:px-10">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-purple-500/15 px-3 py-1 text-[11px] font-semibold text-purple-200">
             <span className="h-1.5 w-1.5 rounded-full bg-purple-400" /> ARTIST-OWNED STATION
           </span>
@@ -54,7 +54,7 @@ export const ArtistStationScreen: React.FC<{ onBack: () => void }> = ({ onBack }
             </div>
           </div>
           <p className="mt-3 max-w-[70%] text-sm text-white/70">The official station. The real me. No skips.</p>
-          <div className="mt-4 flex items-center gap-2.5">
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <PrimaryButton className="flex-1" onClick={() => playQueue(rotationTracks)}>
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
                 <Play className="h-3 w-3 fill-white" />
@@ -69,7 +69,7 @@ export const ArtistStationScreen: React.FC<{ onBack: () => void }> = ({ onBack }
       </div>
 
       {/* Stats */}
-      <div className="px-6 lg:px-10">
+      <div className="px-4 sm:px-6 lg:px-10">
         <GlassCard className="grid grid-cols-4 gap-2 p-4">
           {[
             { icon: <Users className="h-4 w-4 text-purple-300" />, value: '128K', label: 'Followers' },
@@ -87,7 +87,7 @@ export const ArtistStationScreen: React.FC<{ onBack: () => void }> = ({ onBack }
       </div>
 
       {/* About + Voice drop */}
-      <div className="space-y-3 px-6 lg:px-10">
+      <div className="space-y-3 px-4 sm:px-6 lg:px-10">
         <GlassCard className="p-4">
           <div className="text-[11px] font-bold tracking-wider text-white/60">ABOUT THIS STATION</div>
           <p className="mt-2 text-sm leading-relaxed text-white/75">
